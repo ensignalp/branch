@@ -1,0 +1,14 @@
+[workspace]
+resolver = "3"
+members = ["crates/branch-core", "crates/branch"]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/ensignalp/branch"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true

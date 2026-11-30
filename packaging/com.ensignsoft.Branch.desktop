@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Branch
+GenericName=Git and GitHub Client
+GenericName[tr]=Git ve GitHub İstemcisi
+Comment=Manage Git repositories, virtual branches, pull requests and issues
+Comment[tr]=Git depolarını, sanal dalları, pull request'leri ve issue'ları yönetin
+Exec=branch
+Icon=com.ensignsoft.Branch
+Terminal=false
+Categories=Development;RevisionControl;GTK;
+Keywords=git;github;version;control;branch;commit;pull;request;issue;
+StartupNotify=true
+StartupWMClass=com.ensignsoft.Branch

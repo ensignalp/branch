@@ -1,0 +1,212 @@
+/* Branch'e özgü bileşenler — Shift'in deyimleriyle (shift_rules.css'teki
+ * kart, satır, rozet, geçiş ve animasyon değerleri) yazıldı. */
+
+/* ---- tipografi ekleri ---- */
+.title-2 { font-size: 1.6em; font-weight: 800; }
+.title-3 { font-size: 1.25em; font-weight: 700; }
+.title-4 { font-size: 1.1em; font-weight: 700; }
+.monospace { font-family: monospace; }
+.success { color: @b_success; font-weight: 600; }
+.warning { color: @b_warning; }
+.kbd { font-size: 0.78em; opacity: 0.7; }
+
+/* ---- kenar çubuğu: depo seçici ve sayaçlar ---- */
+menubutton.repo-switch > button {
+    background-color: @b_card;
+    background-image: none;
+    border: 1px solid @b_border;
+    border-radius: 12px;
+    box-shadow: none;
+    padding: 8px 10px;
+    color: @b_text;
+    transition: background-color 200ms ease, box-shadow 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+menubutton.repo-switch > button:hover { background-color: @b_card_hover; box-shadow: 0 6px 18px alpha(black, 0.12); }
+.repo-tile {
+    background-color: alpha(@b_accent, 0.15);
+    color: @b_accent;
+    border-radius: 10px;
+    min-width: 32px;
+    min-height: 32px;
+    -gtk-icon-size: 16px;
+}
+.repo-tile.missing { background-color: alpha(@b_warning, 0.15); color: @b_warning; }
+list.repo-list { background: none; }
+list.repo-list > row { border-radius: 10px; padding: 6px 8px; margin: 1px 0; transition: background-color 140ms ease; }
+list.repo-list > row:hover { background-color: @b_faint; }
+list.repo-list > row:selected { background-color: alpha(@b_accent, 0.16); color: @b_text; }
+.nav-count {
+    background-color: @b_chip;
+    color: @b_sub;
+    border-radius: 999px;
+    padding: 0 7px;
+    font-size: 0.78em;
+    font-weight: 700;
+}
+button.nav-item:checked .nav-count { background-color: @b_accent; color: white; }
+.status-dot.busy { background-color: @b_warning; box-shadow: 0 0 0 2px alpha(@b_warning, 0.18); }
+.status-dot.error { background-color: @b_danger; }
+.sidebar .card.padded { padding: 12px 14px; }
+
+/* ---- sayfa ---- */
+.page-content { animation: b-rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ref-badge, .chip.accent { border-radius: 999px; padding: 2px 10px; font-size: 0.8em; font-weight: 600; }
+.ref-local, .chip.accent { background-color: alpha(@b_accent, 0.16); color: @b_accent; }
+.ref-remote { background-color: @b_chip; color: @b_sub; }
+.ref-tag { background-color: alpha(@b_orange, 0.16); color: @b_orange; }
+button.publish { background-color: alpha(@b_orange, 0.14); background-image: none; color: @b_orange; border: none; box-shadow: none; font-weight: 600; }
+button.publish:hover { background-color: alpha(@b_orange, 0.22); }
+button.destructive-action {
+    background-color: alpha(@b_danger, 0.12);
+    background-image: none;
+    color: @b_danger;
+    border: none;
+    box-shadow: none;
+    font-weight: 600;
+    padding: 6px 14px;
+}
+button.destructive-action:hover { background-color: alpha(@b_danger, 0.2); }
+button.flat.danger { background: none; padding: 4px 6px; }
+button.flat.danger:hover { background-color: alpha(@b_danger, 0.12); }
+window.branch button:not(.flat):not(.nav-item):not(.suggested-action):not(.accent):not(.destructive-action):not(.danger):not(.danger-solid):not(.publish):not(.swatch):not(.menu-item):not(.panel-tab):not(.disclosure),
+.branch-dialog button:not(.flat):not(.suggested-action):not(.accent):not(.destructive-action):not(.danger):not(.danger-solid):not(.swatch):not(.menu-item) {
+    background-color: @b_chip;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    color: @b_text;
+    font-weight: 600;
+}
+window.branch button:not(.flat):not(.nav-item):not(.suggested-action):not(.accent):not(.destructive-action):not(.danger):not(.danger-solid):not(.publish):not(.swatch):not(.menu-item):not(.panel-tab):not(.disclosure):hover,
+.branch-dialog button:not(.flat):not(.suggested-action):not(.accent):not(.destructive-action):not(.danger):not(.danger-solid):not(.swatch):not(.menu-item):hover {
+    background-color: @b_faint;
+}
+.segmented > button, .segmented > button:hover { background-color: transparent; }
+.segmented > button:checked { background-color: @b_card; }
+.linked > button:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.linked > button:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 1px; }
+
+/* ---- kart gibi listeler (Shift dosya tablosu satırları) ---- */
+list.boxed-list {
+    background-color: @b_card;
+    border: 1px solid @b_border;
+    border-radius: 16px;
+    color: @b_text;
+    padding: 6px 8px;
+}
+list.boxed-list > row {
+    border-radius: 10px;
+    margin: 1px 0;
+    transition: background-color 140ms ease, box-shadow 160ms ease;
+    animation: b-fade 180ms ease-out;
+}
+list.boxed-list > row:hover { background-color: alpha(@b_text, 0.045); }
+list.boxed-list > row:selected { background-color: alpha(@b_accent, 0.16); color: @b_text; }
+list.boxed-list > row:selected:hover { background-color: alpha(@b_accent, 0.22); }
+listview.rich-list {
+    background-color: @b_card;
+    border: 1px solid @b_border;
+    border-radius: 16px;
+    color: @b_text;
+    padding: 6px 8px;
+}
+listview.rich-list > row {
+    border-radius: 10px;
+    margin: 1px 0;
+    padding: 3px 6px;
+    background-color: transparent;
+    transition: background-color 140ms ease, box-shadow 160ms ease;
+    animation: b-fade 180ms ease-out;
+}
+listview.rich-list > row:hover { background-color: alpha(@b_text, 0.045); }
+listview.rich-list > row:selected { background-color: alpha(@b_accent, 0.16); color: @b_text; }
+listview.rich-list > row:selected:hover { background-color: alpha(@b_accent, 0.22); }
+listview.rich-list > row:focus-visible { box-shadow: inset 0 0 0 1px alpha(@b_accent, 0.35); outline: none; }
+listview.rich-list > rubberband {
+    background-color: alpha(@b_accent, 0.14);
+    border: 1px solid alpha(@b_accent, 0.55);
+    border-radius: 6px;
+}
+.card-box { background-color: @b_card; border: 1px solid @b_border; border-radius: 16px; padding: 16px; }
+.empty-state { animation: b-rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.empty-state .title-4 { margin-top: 4px; }
+.tree-toggle { min-width: 22px; min-height: 22px; padding: 0; }
+.tree-toggle image { transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.folder-icon { color: @b_accent; }
+
+/* ---- metin alanları ---- */
+scrolledwindow.frame {
+    background-color: @b_input;
+    border: 1px solid @b_border;
+    border-radius: 10px;
+    transition: border-color 160ms ease, box-shadow 200ms ease;
+}
+scrolledwindow.frame:focus-within { border-color: alpha(@b_accent, 0.55); box-shadow: 0 0 0 2px alpha(@b_accent, 0.14); }
+scrolledwindow.frame textview, scrolledwindow.frame textview text { background-color: transparent; color: @b_text; }
+
+/* ---- dosya rozetleri ---- */
+.kind-badge { font-family: monospace; font-weight: 800; font-size: 0.78em; min-width: 20px; min-height: 20px; border-radius: 6px; }
+.kind-new { color: @b_success; background-color: alpha(@b_success, 0.15); }
+.kind-modified { color: @b_orange; background-color: alpha(@b_orange, 0.15); }
+.kind-deleted { color: @b_danger; background-color: alpha(@b_danger, 0.15); }
+.kind-renamed { color: @b_accent; background-color: alpha(@b_accent, 0.15); }
+.kind-conflicted { color: white; background-color: @b_danger; }
+.file-path { font-family: monospace; font-size: 0.92em; }
+.stat-add { color: @b_success; font-family: monospace; font-size: 0.85em; font-weight: 600; }
+.stat-del { color: @b_danger; font-family: monospace; font-size: 0.85em; font-weight: 600; }
+
+/* ---- diff ---- */
+.diff-file-title { font-weight: 700; font-family: monospace; margin-top: 6px; }
+.hunk-card {
+    background-color: @b_card;
+    border: 1px solid @b_border;
+    border-radius: 12px;
+    animation: b-rise 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hunk-bar { padding: 4px 8px; background-color: alpha(@b_accent, 0.07); border-radius: 12px 12px 0 0; border-bottom: 1px solid @b_border; }
+.hunk-header { color: @b_sub; font-size: 0.85em; }
+textview.diff-text, textview.diff-text text { background-color: transparent; color: @b_text; }
+.conflict-path { font-family: monospace; font-weight: 700; }
+.branch-head { font-weight: 700; }
+.head-dot { color: @b_orange; }
+
+/* ---- sürükle-bırak ---- */
+.drop-hover {
+    border-radius: 12px;
+    background-color: alpha(@b_accent, 0.06);
+    box-shadow: inset 0 0 0 1px alpha(@b_accent, 0.6), 0 0 0 1px alpha(@b_accent, 0.25);
+}
+.drag-grip { padding: 2px 4px; }
+
+/* ---- sanal dal sütunları (Shift panelleri) ---- */
+.lane-column {
+    background-color: @b_sidebar;
+    border: 1px solid @b_border;
+    border-radius: 16px;
+    padding: 10px;
+    border-top-width: 3px;
+    box-shadow: 0 6px 22px alpha(black, 0.10);
+    animation: b-rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lane-unassigned { border-top-color: @b_sub; }
+.lane-title { font-weight: 800; }
+.lane-column listview.rich-list { background-color: @b_card; }
+.lane-c0 { border-top-color: #3382f5; }
+.lane-c1 { border-top-color: #f08a1c; }
+.lane-c2 { border-top-color: #2eb06b; }
+.lane-c3 { border-top-color: #cc54c7; }
+.lane-c4 { border-top-color: #ed4554; }
+.lane-c5 { border-top-color: #1fb3c2; }
+.lane-c6 { border-top-color: #d9b826; }
+.lane-c7 { border-top-color: #8c94a8; }
+
+/* ---- ağ ilerlemesi (Shift aktarım çubuğu) ---- */
+progressbar.sync-progress trough { min-height: 4px; border-radius: 999px; background-color: @b_faint; border: none; }
+progressbar.sync-progress progress { min-height: 4px; border-radius: 999px; background-color: @b_accent; border: none; }
+
+/* ---- GitHub durumları ---- */
+.state-open { color: @b_success; }
+.state-closed, .state-merged { color: #a371f7; }
+.state-open-badge { background-color: alpha(@b_success, 0.18); color: @b_success; }
+.state-closed-badge { background-color: alpha(#a371f7, 0.18); color: #a371f7; }
+.pref-row .segmented { min-width: 0; }

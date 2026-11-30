@@ -1,0 +1,23 @@
+[package]
+name = "branch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Branch — Linux için Git ve GitHub istemcisi (GTK4)"
+
+[[bin]]
+name = "branch"
+path = "src/main.rs"
+
+[dependencies]
+branch-core = { path = "../branch-core" }
+git2 = "0.20"
+gtk4 = { version = "0.9", features = ["v4_12"] }
+glib = "0.20"
+gio = "0.20"
+gdk4-wayland = { version = "0.9", features = ["v4_12"] }
+async-channel = "2.3"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+
+[build-dependencies]

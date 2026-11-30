@@ -1,0 +1,7 @@
+
+/* ---- compact density ---- */
+button.nav-item, menubutton.nav-item > button { padding: 5px 10px; }
+.pane-header { padding: 6px 10px; }
+.pane-toolbar { padding: 2px 6px 4px 6px; }
+.pref-row { padding: 8px 14px; min-height: 40px; }
+.transfer-list > row > box { margin-top: 5px; margin-bottom: 5px; }

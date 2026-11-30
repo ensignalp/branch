@@ -1,0 +1,652 @@
+/* Shift'in tasarım sistemi — shift-rust/src/ui/theme.rs RULES'tan birebir
+ * aktarıldı (yalnız sınıf/renk adları shift → branch). Elle değiştirmeyin;
+ * Branch'e özgü kurallar branch_rules.css'tedir. */
+
+/* ---- base ---- */
+window.branch, window.branch.background, .branch-dialog, .branch-dialog.background {
+    background-color: @b_bg;
+    color: @b_text;
+}
+window.branch headerbar, .branch-dialog headerbar {
+    background-color: @b_bg;
+    background-image: none;
+    box-shadow: none;
+    border-bottom: none;
+    min-height: 42px;
+    color: @b_text;
+}
+.dim, .dim-label { color: @b_sub; opacity: 1; }
+.caption { font-size: 0.88em; }
+.heading { font-weight: 700; }
+.title-1 { font-size: 1.6em; font-weight: 700; }
+.page-title { font-size: 1.45em; font-weight: 700; }
+.section-title { font-size: 0.82em; font-weight: 700; color: @b_sub; letter-spacing: 0.04em; }
+.mono { font-family: monospace; }
+
+/* ---- sidebar (Termius / quick-send nav) ---- */
+.sidebar {
+    background-color: @b_sidebar;
+    border: 1px solid @b_border;
+    border-radius: 16px;
+    padding: 14px 10px;
+    box-shadow: 0 6px 22px alpha(black, 0.10);
+}
+.brand { font-size: 1.15em; font-weight: 700; }
+button.nav-item {
+    background: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: @b_sub;
+    font-weight: 500;
+    transition: background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1), color 180ms ease, box-shadow 180ms ease;
+}
+button.nav-item:hover { background-color: @b_faint; color: @b_text; }
+button.nav-item:checked { background-color: alpha(@b_accent, 0.16); color: @b_text; font-weight: 600; }
+button.nav-item:checked image { color: @b_accent; }
+button.nav-item:disabled { opacity: 0.4; }
+menubutton.nav-item > button {
+    background: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: @b_sub;
+}
+menubutton.nav-item > button:hover, menubutton.nav-item > button:checked { background-color: @b_faint; color: @b_text; }
+
+/* ---- cards (Kota) ---- */
+.card {
+    background-color: @b_card;
+    border: 1px solid @b_border;
+    border-radius: 16px;
+}
+.card.padded { padding: 16px; }
+.stat-value { font-size: 1.35em; font-weight: 700; }
+
+flowbox.host-grid > flowboxchild { padding: 0; background: none; border-radius: 16px; outline: none; }
+flowbox.host-grid > flowboxchild:focus-visible > .host-card { box-shadow: 0 0 0 1px alpha(@b_accent, 0.45); }
+.host-card {
+    padding: 14px;
+    transition: background-color 200ms ease, box-shadow 240ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: b-rise 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.host-card:hover { background-color: @b_card_hover; transform: translateY(-2px); box-shadow: 0 10px 26px alpha(black, 0.16); }
+.host-tile {
+    background-color: alpha(@b_accent, 0.15);
+    color: @b_accent;
+    border-radius: 12px;
+    min-width: 40px;
+    min-height: 40px;
+}
+.host-tile image { -gtk-icon-size: 18px; }
+.host-tile.ftp { background-color: alpha(@b_warning, 0.15); color: @b_warning; }
+.host-tile.ftps { background-color: alpha(@b_success, 0.15); color: @b_success; }
+
+.chip {
+    background-color: @b_chip;
+    color: @b_sub;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.82em;
+    font-weight: 600;
+}
+.status-dot { min-width: 8px; min-height: 8px; border-radius: 999px; background-color: @b_sub; }
+.status-dot.online { background-color: @b_success; box-shadow: 0 0 0 2px alpha(@b_success, 0.18); }
+.text-success { color: @b_success; }
+.text-danger { color: @b_danger; }
+
+/* ---- inputs (quick-send) ---- */
+window.branch entry, window.branch passwordentry, window.branch searchentry, window.branch spinbutton,
+window.branch dropdown > button, .branch-dialog entry, .branch-dialog passwordentry, .branch-dialog dropdown > button {
+    background-color: @b_input;
+    background-image: none;
+    border: 1px solid @b_border;
+    border-radius: 10px;
+    box-shadow: none;
+    min-height: 34px;
+    color: @b_text;
+    outline: 0 solid transparent;
+    transition: border-color 160ms ease, box-shadow 200ms ease, background-color 160ms ease;
+}
+window.branch entry:focus-within, window.branch passwordentry:focus-within, window.branch searchentry:focus-within,
+.branch-dialog entry:focus-within, .branch-dialog passwordentry:focus-within {
+    border-color: alpha(@b_accent, 0.55);
+    outline: none;
+    box-shadow: 0 0 0 2px alpha(@b_accent, 0.14);
+}
+entry.error, passwordentry.error { border-color: @b_danger; }
+.omnibox { min-height: 42px; border-radius: 12px; font-size: 1.02em; }
+
+/* ---- buttons ---- */
+window.branch button, .branch-dialog button { border-radius: 10px; }
+window.branch button.flat:hover, .branch-dialog button.flat:hover { background-color: @b_faint; }
+button.suggested-action, button.accent {
+    background-color: @b_accent;
+    background-image: none;
+    color: white;
+    border: none;
+    box-shadow: none;
+    font-weight: 600;
+    padding: 6px 16px;
+}
+button.suggested-action:hover, button.accent:hover { background-color: shade(@b_accent, 1.08); }
+button.suggested-action:active, button.accent:active { background-color: shade(@b_accent, 0.9); }
+button.soft {
+    background-color: @b_chip;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    color: @b_text;
+    font-weight: 600;
+    padding: 6px 14px;
+}
+button.soft:hover { background-color: @b_faint; }
+button.danger {
+    background-color: alpha(@b_danger, 0.12);
+    background-image: none;
+    color: @b_danger;
+    border: none;
+    box-shadow: none;
+    font-weight: 600;
+    padding: 6px 14px;
+}
+button.danger:hover { background-color: alpha(@b_danger, 0.2); }
+check:checked, radio:checked { background-color: @b_accent; background-image: none; border-color: @b_accent; color: white; }
+switch:checked { background-color: @b_accent; }
+
+/* ---- side editor panel (Termius "Edit host") ---- */
+.editor-panel {
+    background-color: @b_sidebar;
+    border: 1px solid @b_border;
+    border-radius: 18px;
+    box-shadow: 0 18px 48px alpha(black, 0.28), 0 2px 8px alpha(black, 0.10);
+}
+.form-card { padding: 4px 14px; }
+.form-row { padding: 8px 0; border-bottom: 1px solid alpha(@b_border, 0.7); }
+.form-row:last-child { border-bottom: none; }
+expander title { color: @b_sub; font-weight: 700; font-size: 0.85em; }
+
+/* ---- files (Termius SFTP) ---- */
+.breadcrumb {
+    background-color: @b_card;
+    border: 1px solid @b_border;
+    border-radius: 10px;
+    padding: 0 4px;
+}
+.breadcrumb button { padding: 2px 6px; min-height: 28px; }
+treeview.data-table { background-color: @b_card; color: @b_text; }
+treeview.data-table:hover { background-color: alpha(@b_text, 0.03); }
+treeview.data-table:selected { background-color: alpha(@b_accent, 0.22); color: @b_text; }
+treeview.data-table header button {
+    background: @b_card;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid @b_border;
+    box-shadow: none;
+    color: @b_sub;
+    font-size: 0.82em;
+    font-weight: 700;
+    padding: 8px 10px;
+}
+.files-card { border-radius: 16px; }
+
+/* ---- log ---- */
+textview.log-view, textview.log-view text { background-color: @b_card; color: @b_text; }
+
+/* ---- popovers / notifications ---- */
+window.branch popover > contents, .branch-dialog popover > contents {
+    background-color: @b_card;
+    border: 1px solid @b_border;
+    border-radius: 12px;
+    color: @b_text;
+}
+window.branch popover > arrow { background-color: @b_card; border-color: @b_border; }
+.app-notification {
+    background-color: @b_card_hover;
+    color: @b_text;
+    border: 1px solid @b_border;
+    border-radius: 12px;
+    padding: 6px 8px 6px 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+notebook > header { background: none; border: none; }
+
+/* ---- transfers ---- */
+progressbar.transfer-progress trough {
+    min-height: 4px;
+    border-radius: 999px;
+    background-color: @b_faint;
+    border: none;
+}
+progressbar.transfer-progress progress {
+    min-height: 4px;
+    border-radius: 999px;
+    background-color: @b_accent;
+    border: none;
+}
+
+/* ---- window content / page chrome ---- */
+.window-content { background-color: @b_bg; }
+.files-header .server-chip {
+    background-color: @b_card;
+    border: 1px solid @b_border;
+    border-radius: 999px;
+    padding: 4px 12px 4px 10px;
+}
+
+/* ---- dual pane ---- */
+.pane { border-radius: 16px; }
+.pane.drop-target { border-color: alpha(@b_accent, 0.7); box-shadow: 0 0 0 1px alpha(@b_accent, 0.25); background-color: alpha(@b_accent, 0.04); }
+.pane-header { padding: 10px 12px 8px 12px; }
+.pane-toolbar { padding: 2px 8px 8px 8px; border-bottom: 1px solid @b_border; }
+.pane-toolbar button.flat { min-width: 30px; min-height: 30px; padding: 0; }
+.pane-search { padding: 8px; border-bottom: 1px solid @b_border; }
+.pane-footer { padding: 6px 14px; border-top: 1px solid @b_border; }
+.host-tile.small { min-width: 32px; min-height: 32px; border-radius: 10px; }
+.host-tile.small image { -gtk-icon-size: 16px; }
+.host-tile.local { background-color: alpha(@b_success, 0.15); color: @b_success; }
+scrolledwindow.breadcrumb { min-height: 32px; margin: 0 4px; }
+.breadcrumb button.crumb { padding: 2px 6px; min-height: 26px; font-weight: 500; color: @b_sub; }
+.breadcrumb button.crumb.current { color: @b_text; font-weight: 700; }
+button.transfer-btn { padding: 4px 12px; }
+paned.split > separator { min-width: 3px; background: none; background-image: none; box-shadow: none; border: none; }
+.drag-chip {
+    background-color: @b_accent;
+    color: white;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-weight: 600;
+}
+button.menu-item { padding: 6px 10px; font-weight: 400; }
+button.menu-item.destructive { color: @b_danger; }
+
+/* ---- bottom panel (log / transfers) ---- */
+.bottom-panel {
+    background-color: @b_sidebar;
+    border: 1px solid @b_border;
+    border-radius: 16px;
+    box-shadow: 0 6px 22px alpha(black, 0.10);
+}
+.panel-handle { min-height: 6px; background: none; transition: background-color 200ms ease; }
+.panel-handle:hover { background-color: alpha(@b_accent, 0.30); }
+.panel-bar { padding: 3px 8px; min-height: 32px; }
+button.panel-tab {
+    background: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
+    padding: 3px 10px;
+    color: @b_sub;
+    font-weight: 600;
+    font-size: 0.92em;
+}
+button.panel-tab:hover { background-color: @b_faint; color: @b_text; }
+button.panel-tab.selected { background-color: alpha(@b_accent, 0.16); color: @b_text; }
+.panel-badge {
+    background-color: @b_accent;
+    color: white;
+    border-radius: 999px;
+    padding: 0 6px;
+    font-size: 0.78em;
+    font-weight: 700;
+}
+.panel-body { border-top: 1px solid @b_border; }
+.panel-body textview.log-view, .panel-body textview.log-view text { background-color: @b_sidebar; }
+.transfer-list { background: none; }
+.transfer-list > row { border-bottom: 1px solid alpha(@b_border, 0.6); }
+button.small-btn { padding: 2px 10px; font-size: 0.9em; }
+
+/* ---- settings ---- */
+.pref-group { padding: 0; }
+.pref-row { padding: 12px 16px; min-height: 48px; border-bottom: 1px solid alpha(@b_border, 0.7); }
+.pref-row:last-child { border-bottom: none; }
+.pref-title { font-weight: 600; }
+
+/* ---- motion ---- */
+@keyframes b-pop {
+    from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes b-rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes b-fade { from { opacity: 0; } to { opacity: 1; } }
+window.branch popover > contents, .branch-dialog popover > contents {
+    animation: b-pop 170ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 14px 36px alpha(black, 0.28), 0 2px 6px alpha(black, 0.10);
+    padding: 6px;
+}
+.settings-dialog .dialog-body { animation: b-rise 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pref-group, .pane, .files-header { animation: b-rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.app-notification { animation: b-pop 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.transfer-list > row { animation: b-rise 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+window.branch button, .branch-dialog button {
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 200ms ease, transform 120ms ease;
+}
+window.branch button:active, .branch-dialog button:active { transform: scale(0.97); }
+button.nav-item:active, button.swatch:active { transform: scale(0.98); }
+
+/* ---- focus: soft ring, never a hard frame ---- */
+window.branch *:focus-visible, .branch-dialog *:focus-visible { outline: none; }
+window.branch button:focus-visible, .branch-dialog button:focus-visible,
+window.branch switch:focus-visible, .branch-dialog switch:focus-visible {
+    box-shadow: 0 0 0 1px alpha(@b_accent, 0.55);
+}
+treeview.data-table:focus-visible { box-shadow: none; }
+treeview.data-table:selected:focus, treeview.data-table:selected { background-color: alpha(@b_accent, 0.20); }
+
+/* ---- drop-downs ---- */
+window.branch dropdown > button, .branch-dialog dropdown > button {
+    padding: 0 10px 0 12px;
+    font-weight: 500;
+}
+window.branch dropdown > button:hover, .branch-dialog dropdown > button:hover {
+    background-color: @b_card_hover;
+    border-color: alpha(@b_text, 0.18);
+}
+dropdown > button arrow { color: @b_sub; -gtk-icon-size: 12px; }
+dropdown popover > contents { min-width: 160px; }
+dropdown popover listview { background: none; }
+dropdown popover listview > row {
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin: 1px 0;
+    transition: background-color 140ms ease;
+}
+dropdown popover listview > row:hover { background-color: @b_faint; }
+dropdown popover listview > row:selected { background-color: alpha(@b_accent, 0.14); color: @b_text; }
+dropdown popover listview > row image { color: @b_accent; }
+
+/* ---- segmented control ---- */
+.segmented {
+    background-color: @b_chip;
+    border-radius: 10px;
+    padding: 3px;
+}
+.segmented > button {
+    background: none;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
+    padding: 4px 12px;
+    min-height: 26px;
+    color: @b_sub;
+    font-weight: 600;
+    font-size: 0.92em;
+}
+.segmented > button:hover { color: @b_text; background-color: alpha(@b_text, 0.05); }
+.segmented > button:checked {
+    background-color: @b_card;
+    color: @b_text;
+    box-shadow: 0 1px 3px alpha(black, 0.18), 0 0 0 1px alpha(@b_border, 0.8);
+}
+.segmented.tabs > button { padding: 4px 16px; }
+
+/* ---- switches & checks ---- */
+/* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/moody-rabbit-65
+   MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+   Adapted to GtkSwitch: `.toggleSwitch` is the `switch` node (50x30 track),
+   `::after` is `switch > slider` (10px knob with a 5px white ring, filled
+   when checked). GTK moves the knob itself; colours and timing are kept. */
+window.branch switch, .branch-dialog switch {
+    min-width: 40px;
+    min-height: 20px;
+    padding: 5px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    background-color: rgb(82, 82, 82);
+    background-image: none;
+    box-shadow: none;
+    transition: background-color 200ms;
+}
+window.branch switch:checked, .branch-dialog switch:checked { background-color: rgb(148, 118, 255); }
+window.branch switch > slider, .branch-dialog switch > slider {
+    min-width: 10px;
+    min-height: 10px;
+    margin: 0;
+    border-radius: 50%;
+    border: 5px solid white;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: 5px 2px 7px rgba(8, 8, 8, 0.26);
+    transition: background-color 200ms;
+}
+window.branch switch:checked > slider, .branch-dialog switch:checked > slider { background-color: white; }
+window.branch switch image, .branch-dialog switch image { color: transparent; opacity: 0; }
+window.branch switch:focus-visible, .branch-dialog switch:focus-visible { box-shadow: 0 0 0 1px alpha(rgb(148, 118, 255), 0.6); }
+window.branch check, .branch-dialog check {
+    border-radius: 6px;
+    border: 1.5px solid alpha(@b_text, 0.30);
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+window.branch check:checked, .branch-dialog check:checked { border-color: @b_accent; background-color: @b_accent; color: white; }
+
+/* ---- disclosure ---- */
+button.disclosure { background: none; border: none; box-shadow: none; padding: 6px 2px; }
+button.disclosure:hover { background: none; }
+button.disclosure:hover .section-title { color: @b_text; }
+button.disclosure image.chevron { -gtk-icon-size: 12px; color: @b_sub; transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+button.disclosure:checked image.chevron { transform: rotate(90deg); }
+
+/* ---- accent swatches ---- */
+button.swatch, button.swatch:hover, button.swatch:checked {
+    min-width: 26px;
+    min-height: 26px;
+    padding: 0;
+    border-radius: 8px;
+    border: none;
+    background-image: none;
+    box-shadow: inset 0 0 0 1px alpha(black, 0.10);
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease;
+}
+button.swatch:hover { transform: translateY(-1px); }
+button.swatch.swatch-system { background-color: @b_chip; color: @b_sub; }
+button.swatch image.swatch-system-icon { -gtk-icon-size: 14px; }
+button.swatch image.swatch-check {
+    color: white;
+    -gtk-icon-size: 14px;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 180ms ease, transform 240ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+button.swatch:checked image.swatch-check { opacity: 1; transform: none; }
+.swatch-cell.selected button.swatch { transform: translateY(-2px); box-shadow: 0 4px 12px alpha(black, 0.22); }
+.swatch-line {
+    min-height: 3px;
+    margin: 0 6px;
+    border-radius: 2px;
+    opacity: 0;
+    transform: scaleX(0.2);
+    transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease;
+}
+.swatch-line.swatch-line-system { background-color: @b_accent; }
+.swatch-cell.selected .swatch-line { opacity: 1; transform: none; }
+.swatch-name { font-weight: 600; }
+
+/* ---- message dialogs (error / confirm) ---- */
+window.message-dialog, window.message-dialog.background { background: none; box-shadow: none; }
+.message-body {
+    background-color: @b_card;
+    border: 1px solid @b_border;
+    border-radius: 18px;
+    padding: 20px 20px 16px 20px;
+    margin: 18px;
+    box-shadow: 0 18px 48px alpha(black, 0.35);
+}
+.message-icon { min-width: 40px; min-height: 40px; border-radius: 12px; }
+.message-icon image { -gtk-icon-size: 20px; }
+.message-icon.error { background-color: alpha(@b_warning, 0.15); color: @b_warning; }
+.message-icon.danger { background-color: alpha(@b_danger, 0.14); color: @b_danger; }
+.message-title { font-weight: 700; font-size: 1.08em; }
+.message-text { color: @b_sub; }
+button.danger-solid {
+    background-color: @b_danger;
+    background-image: none;
+    color: white;
+    border: none;
+    box-shadow: none;
+    font-weight: 600;
+    padding: 6px 16px;
+}
+button.danger-solid:hover { background-color: shade(@b_danger, 1.08); }
+
+/* ---- selection mode / drop hint ---- */
+.selection-bar {
+    padding: 6px 8px 6px 14px;
+    background-color: alpha(@b_accent, 0.10);
+    border-bottom: 1px solid @b_border;
+}
+.drop-hint {
+    background-color: @b_accent;
+    color: white;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 600;
+    box-shadow: 0 6px 18px alpha(black, 0.25);
+}
+columnview.file-table > listview > row.drop-into {
+    background-color: alpha(@b_accent, 0.22);
+    box-shadow: inset 0 0 0 1px alpha(@b_accent, 0.6);
+}
+columnview.file-table.select-mode > listview > row:hover { background-color: alpha(@b_accent, 0.08); }
+
+/* ---- sidebar toggle ---- */
+button.sidebar-toggle:checked { background-color: alpha(@b_accent, 0.14); color: @b_accent; }
+
+/* ---- spin buttons / about ---- */
+window.branch spinbutton, .branch-dialog spinbutton {
+    background-color: @b_input;
+    border: 1px solid @b_border;
+    border-radius: 10px;
+    box-shadow: none;
+}
+.branch-dialog spinbutton > button { border: none; background: none; box-shadow: none; border-radius: 8px; min-width: 26px; }
+.branch-dialog spinbutton > button:hover { background-color: @b_faint; }
+image.about-check { color: @b_success; }
+image.about-logo { -gtk-icon-shadow: 0 8px 24px alpha(black, 0.25); }
+.segmented.tabs > button { padding: 4px 13px; }
+
+/* ---- settings dialog ---- */
+.settings-dialog headerbar { min-height: 46px; }
+.kbd { font-size: 0.78em; opacity: 0.7; }
+
+/* ---- page header (floating bar) ---- */
+.files-header {
+    background-color: @b_sidebar;
+    border: 1px solid @b_border;
+    border-radius: 16px;
+    padding: 8px 8px 8px 16px;
+    box-shadow: 0 6px 22px alpha(black, 0.10);
+}
+.files-header .page-title { font-size: 1.2em; }
+
+/* ---- menus (context + more) ---- */
+popover.branch-menu > contents { padding: 6px; border-radius: 14px; min-width: 236px; }
+.branch-menu button.menu-item {
+    background: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 9px;
+    padding: 7px 10px;
+    min-height: 22px;
+    font-weight: 500;
+    color: @b_text;
+}
+.branch-menu button.menu-item:hover { background-color: alpha(@b_accent, 0.12); }
+popover.branch-menu button.menu-item:focus-visible, popover.branch-menu button.menu-item:focus { box-shadow: none; outline: 0 solid transparent; background-color: alpha(@b_accent, 0.10); }
+.branch-menu button.menu-item:hover .menu-icon { color: @b_accent; }
+.branch-menu .menu-icon { color: @b_sub; -gtk-icon-size: 16px; transition: color 140ms ease; }
+.branch-menu .menu-accel {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: @b_sub;
+    background-color: @b_chip;
+    border-radius: 6px;
+    padding: 1px 6px;
+}
+.branch-menu button.menu-item.destructive, .branch-menu button.menu-item.destructive .menu-icon { color: @b_danger; }
+.branch-menu button.menu-item.destructive:hover { background-color: alpha(@b_danger, 0.12); }
+.branch-menu .menu-header { padding: 6px 8px 8px 6px; }
+.branch-menu .menu-header-icon {
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 9px;
+    background-color: alpha(@b_accent, 0.14);
+    color: @b_accent;
+}
+.branch-menu .menu-switch { padding: 6px 6px 6px 10px; border-radius: 9px; }
+.branch-menu button.menu-item:not(:hover):not(:focus-visible), .branch-menu .menu-switch:not(:hover) { background-color: transparent; background-image: none; }
+.branch-menu .menu-switch:hover { background-color: alpha(@b_text, 0.04); }
+.branch-menu separator.menu-sep { margin: 5px 8px; min-height: 1px; background-color: @b_border; }
+
+/* ---- file table (GtkColumnView) ---- */
+columnview.file-table { background: none; color: @b_text; }
+columnview.file-table > header { padding: 0 8px; border-bottom: 1px solid @b_border; }
+columnview.file-table > header > button {
+    background: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 9px 8px;
+    color: @b_sub;
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+columnview.file-table > header > button:hover { color: @b_text; }
+columnview.file-table > listview { background: none; padding: 6px 8px; }
+columnview.file-table > listview > row {
+    border-radius: 10px;
+    margin: 1px 0;
+    padding: 0;
+    background-color: transparent;
+    transition: background-color 140ms ease, box-shadow 160ms ease;
+    animation: b-fade 180ms ease-out;
+}
+columnview.file-table > listview > row:hover { background-color: alpha(@b_text, 0.045); }
+columnview.file-table > listview > row:selected {
+    background-color: alpha(@b_accent, 0.16);
+    color: @b_text;
+}
+columnview.file-table > listview > row:selected:hover { background-color: alpha(@b_accent, 0.22); }
+columnview.file-table > listview > row:focus-visible { box-shadow: inset 0 0 0 1px alpha(@b_accent, 0.35); outline: none; }
+columnview.file-table > listview > row > cell { padding: 7px 8px; }
+columnview.file-table.compact > listview > row > cell { padding: 3px 8px; }
+columnview.file-table > listview > rubberband {
+    background-color: alpha(@b_accent, 0.14);
+    border: 1px solid alpha(@b_accent, 0.55);
+    border-radius: 6px;
+}
+columnview.file-table .numeric { font-feature-settings: "tnum"; font-size: 0.92em; }
+columnview.file-table .mono { font-family: monospace; font-size: 0.88em; }
+columnview.file-table image.file-icon { color: @b_sub; }
+columnview.file-table image.file-icon.folder { color: @b_accent; }
+/* click-to-select circle: faint until hover, filled when selected */
+columnview.file-table check.row-check, columnview.file-table checkbutton.row-check check {
+    min-width: 14px;
+    min-height: 14px;
+    border-radius: 999px;
+    border: 1.5px solid alpha(@b_text, 0.25);
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    opacity: 0.55;
+    transition: opacity 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+columnview.file-table checkbutton.row-check { padding: 0; min-height: 0; }
+columnview.file-table > listview > row:hover checkbutton.row-check check { opacity: 1; border-color: alpha(@b_accent, 0.7); }
+columnview.file-table checkbutton.row-check check:checked {
+    opacity: 1;
+    background-color: @b_accent;
+    border-color: @b_accent;
+    color: white;
+    -gtk-icon-size: 10px;
+}
